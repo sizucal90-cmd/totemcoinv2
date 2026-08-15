@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and balance",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "minecraft_username": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "moderator", "admin", "owner"] },
+        "tc_balance": { "type": "number" },
+        "total_deposited": { "type": "number" },
+        "total_withdrawn": { "type": "number" },
+        "total_won": { "type": "number" },
+        "total_lost": { "type": "number" },
+        "total_wagered": { "type": "number" },
+        "games_played": { "type": "number" },
+        "created_at": { "type": "string" },
+        "last_login": { "type": "string" },
+        "is_banned": { "type": "boolean" },
+        "is_suspended": { "type": "boolean" }
+      },
+      "required": ["id", "username", "email", "role"]
+    },
+    "Deposit": {
+      "title": "Deposit",
+      "description": "User deposit request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "username": { "type": "string" },
+        "donut_amount": { "type": "number" },
+        "tc_amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "COMPLETED"] },
+        "created_at": { "type": "string" }
+      },
+      "required": ["id", "user_id", "status"]
+    },
+    "Withdrawal": {
+      "title": "Withdrawal",
+      "description": "User withdrawal request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "donut_amount": { "type": "number" },
+        "tc_amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "COMPLETED"] },
+        "created_at": { "type": "string" }
+      },
+      "required": ["id", "user_id", "status"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "User transaction history record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "type": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["id", "user_id", "type", "amount"]
+    },
+    "DatabaseSchema": {
+      "title": "DatabaseSchema",
+      "description": "Full database snapshot schema",
+      "type": "object",
+      "properties": {
+        "users": { "type": "array", "items": { "$ref": "#/entities/User" } },
+        "deposits": { "type": "array", "items": { "$ref": "#/entities/Deposit" } },
+        "withdrawals": { "type": "array", "items": { "$ref": "#/entities/Withdrawal" } },
+        "transactions": { "type": "array", "items": { "$ref": "#/entities/Transaction" } },
+        "system_state": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "deposits/{depositId}": {
+      "schema": "Deposit",
+      "description": "User deposits"
+    },
+    "withdrawals/{withdrawalId}": {
+      "schema": "Withdrawal",
+      "description": "User withdrawals"
+    },
+    "transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "User transactions"
+    },
+    "system_state/app_db": {
+      "schema": "DatabaseSchema",
+      "description": "System state database snapshot"
+    }
+  }
+}

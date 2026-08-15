@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #09011a;
+    background-image: radial-gradient(circle at 50% 50%, #1a0b3c 0%, #09011a 100%);
+    color: #f3e8ff;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body.theme-minimalist,
+  html.theme-minimalist body,
+  [data-theme="minimalist"] {
+    background-color: #09090b !important;
+    background-image: none !important;
+    color: #f4f4f5 !important;
+  }
+}
+
+/* Custom Scrollbar for chat and market lists */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(18, 4, 45, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.8);
+  }
+}
+
+.glow-purple {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Minimalist High-Contrast Scrollbar */
+html.theme-minimalist ::-webkit-scrollbar-track,
+body.theme-minimalist ::-webkit-scrollbar-track {
+  background: #09090b !important;
+}
+
+html.theme-minimalist ::-webkit-scrollbar-thumb,
+body.theme-minimalist ::-webkit-scrollbar-thumb {
+  background: #27272a !important;
+  border-radius: 2px !important;
+}
+
+html.theme-minimalist ::-webkit-scrollbar-thumb:hover,
+body.theme-minimalist ::-webkit-scrollbar-thumb:hover {
+  background: #52525b !important;
+}
+
+/* Minimalist Theme High Contrast Overrides */
+html.theme-minimalist .glow-purple,
+body.theme-minimalist .glow-purple {
+  animation: none !important;
+  box-shadow: 0 0 0 1px #3f3f46 !important;
+}
+
+/* High Contrast Minimalist background & border transforms */
+html.theme-minimalist [class*="bg-[#070114]"],
+html.theme-minimalist [class*="bg-[#09011a]"],
+html.theme-minimalist [class*="bg-[#0a0219]"],
+html.theme-minimalist [class*="bg-[#0a031d]"],
+html.theme-minimalist [class*="bg-[#0a0420]"],
+html.theme-minimalist [class*="bg-[#0b041a]"],
+html.theme-minimalist [class*="bg-[#0d0420]"],
+html.theme-minimalist [class*="bg-[#0d0421]"],
+html.theme-minimalist [class*="bg-[#0d0522]"],
+html.theme-minimalist [class*="bg-[#0e0424]"],
+html.theme-minimalist [class*="bg-[#0e0524]"],
+html.theme-minimalist [class*="bg-[#12042d]"],
+html.theme-minimalist [class*="bg-[#12052c]"],
+html.theme-minimalist [class*="bg-[#12062d]"],
+html.theme-minimalist [class*="bg-[#12072b]"],
+html.theme-minimalist [class*="bg-[#120738]"],
+html.theme-minimalist [class*="bg-[#140833]"],
+html.theme-minimalist [class*="bg-[#150734]"],
+html.theme-minimalist [class*="bg-[#170938]"],
+html.theme-minimalist [class*="bg-[#180938]"],
+html.theme-minimalist [class*="bg-[#180b45]"],
+html.theme-minimalist [class*="bg-[#1a0b3c]"],
+html.theme-minimalist [class*="bg-[#1f0d4a]"],
+html.theme-minimalist [class*="bg-[#200d4d]"],
+html.theme-minimalist [class*="bg-[#240e54]"],
+html.theme-minimalist [class*="bg-[#2a1065]"],
+html.theme-minimalist [class*="bg-purple-950"],
+html.theme-minimalist [class*="bg-purple-900"],
+html.theme-minimalist [class*="bg-purple-800"] {
+  background-color: #121215 !important;
+  background-image: none !important;
+}
+
+html.theme-minimalist [class*="border-purple-"],
+html.theme-minimalist [class*="border-indigo-"] {
+  border-color: #27272a !important;
+}
+
+html.theme-minimalist [class*="text-purple-200"],
+html.theme-minimalist [class*="text-purple-300"],
+html.theme-minimalist [class*="text-purple-400"],
+html.theme-minimalist [class*="text-purple-500"] {
+  color: #a1a1aa !important;
+}
+
